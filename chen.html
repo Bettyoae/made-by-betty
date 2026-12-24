@@ -1,0 +1,176 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>陈都灵角色图鉴</title><style>*{box-sizing:border-box;margin:0;padding:0}button{cursor:pointer;color:inherit;background:none;border:none;font:inherit}a{color:inherit;text-decoration:none}:root {
+  --background: #f4f1ea; --foreground: #191b1b; --card: #fff; --card-foreground: #191b1b;
+  --popover: #fff; --popover-foreground: #191b1b; --primary: #191b1b; --primary-foreground: #f4f1ea;
+  --secondary: #e8e4dc; --secondary-foreground: #191b1b; --muted: #e8e4dc; --muted-foreground: #6e706c;
+  --accent: #8495b5; --accent-foreground: #fff; --destructive: #b4232f; --border: #d8d2c7;
+  --input: #d8d2c7; --ring: #8495b5; --radius: 0;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #f4f1ea; color: #191b1b; font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+
+.atlas { min-height: 100vh; overflow: hidden; background: #f4f1ea; }
+.masthead { position: absolute; z-index: 20; top: 0; left: 0; right: 0; height: 88px; padding: 0 5vw; display: flex; align-items: center; justify-content: space-between; color: #f6f2e9; mix-blend-mode: difference; }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-size: 18px; letter-spacing: .2em; }
+.brand-line { width: 36px; height: 1px; background: currentColor; }
+.masthead p { margin: 0; font-family: Arial, sans-serif; font-size: 10px; letter-spacing: .24em; }
+
+.hero { min-height: 100svh; position: relative; display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 7vw; padding: 120px 9vw 70px; background: #171b1c; color: #f5f0e7; }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .25; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E"); }
+.hero-copy { position: relative; z-index: 3; }
+.eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 32px; color: var(--accent); font: 600 11px/1 Arial, sans-serif; letter-spacing: .26em; transition: color .5s; }
+.hero h1 { margin: 0; font-size: clamp(55px, 7vw, 104px); font-weight: 400; line-height: 1.07; letter-spacing: -.05em; }
+.hero-intro { max-width: 410px; margin: 34px 0 0; color: #b8bbb5; font-size: 15px; line-height: 2; letter-spacing: .08em; }
+.hero-actions { display: flex; align-items: center; gap: 15px; margin-top: 38px; }
+.draw-button, .ghost-button { height: 48px; padding: 0 20px; border: 1px solid #565b59; background: transparent; color: #f5f0e7; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; transition: .3s ease; font-size: 13px; letter-spacing: .08em; }
+.draw-button { background: var(--accent); border-color: var(--accent); color: white; transition: background .5s, border-color .5s, transform .3s; }
+.draw-button:hover { transform: translateY(-3px); }
+.ghost-button:hover { border-color: #f5f0e7; }
+
+.featured-card { position: relative; z-index: 2; justify-self: center; width: min(38vw, 510px); aspect-ratio: .72; padding: 0; border: 0; background: #303536; cursor: pointer; overflow: hidden; box-shadow: 28px 32px 80px #0008; }
+.featured-card img { object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.featured-card:hover img { transform: scale(1.035); }
+.featured-wash { position: absolute; inset: 0; }
+.featured-index { position: absolute; top: 22px; left: 24px; color: white; font: 600 10px/1 Arial, sans-serif; letter-spacing: .22em; }
+.featured-info { position: absolute; left: 30px; right: 30px; bottom: 32px; color: white; text-align: left; display: flex; flex-direction: column; align-items: flex-start; }
+.featured-info small { margin-bottom: 8px; font-size: 12px; letter-spacing: .35em; }
+.featured-info strong { font-size: clamp(34px, 4vw, 58px); font-weight: 400; letter-spacing: .14em; }
+.featured-info em { margin-top: 12px; font-size: 13px; line-height: 1.7; font-style: normal; opacity: .82; }
+.orbit { position: absolute; border: 1px solid #ffffff18; border-radius: 50%; pointer-events: none; }
+.orbit-one { width: 44vw; height: 44vw; right: -8vw; top: -10vw; }
+.orbit-two { width: 24vw; height: 24vw; left: 38vw; bottom: -13vw; }
+
+.gallery-section { padding: 120px 6vw 140px; }
+.section-heading { max-width: 1320px; margin: 0 auto 58px; display: flex; align-items: end; justify-content: space-between; border-bottom: 1px solid #bbb5aa; padding-bottom: 24px; }
+.section-heading p { margin: 0 0 10px; color: #77776f; font: 11px/1.3 Arial, sans-serif; letter-spacing: .22em; }
+.section-heading > p { margin: 0 0 6px; letter-spacing: .08em; }
+.section-heading h2 { margin: 0; font-size: clamp(40px, 5vw, 68px); font-weight: 400; letter-spacing: .08em; }
+.role-grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 52px 24px; }
+.role-card { min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.image-frame { position: relative; display: block; aspect-ratio: .76; overflow: hidden; background: var(--role-soft); }
+.image-frame::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, #0007); opacity: 0; transition: opacity .4s; }
+.image-frame img { object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.role-card:hover .image-frame img { transform: scale(1.035); }
+.role-card:hover .image-frame::after { opacity: 1; }
+.card-number { position: absolute; top: 15px; left: 15px; width: 38px; height: 38px; background: #f4f1eae8; display: grid; place-items: center; font: 11px Arial, sans-serif; }
+.card-label { position: absolute; right: 16px; top: 16px; padding: 8px 10px; background: var(--role-color); color: white; writing-mode: vertical-rl; letter-spacing: .22em; font-size: 11px; }
+.card-caption { display: grid; grid-template-columns: auto 1fr; gap: 9px 16px; padding: 19px 4px 0; }
+.card-caption strong { font-size: 24px; font-weight: 400; letter-spacing: .12em; white-space: nowrap; }
+.card-caption em { align-self: center; justify-self: end; max-width: 240px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #686861; font-size: 12px; font-style: normal; }
+.card-caption > span { grid-column: 1 / -1; color: var(--role-color); font: 10px Arial, sans-serif; letter-spacing: .14em; opacity: 0; transform: translateY(5px); transition: .35s; }
+.role-card:hover .card-caption > span { opacity: 1; transform: translateY(0); }
+.role-card-2, .role-card-5, .role-card-8, .role-card-11 { transform: translateY(62px); }
+
+footer { padding: 86px 6vw 45px; background: #171b1c; color: #eee9df; text-align: center; }
+footer p { margin: 0; font-size: clamp(34px, 5vw, 58px); letter-spacing: .16em; }
+footer span { display: block; margin-top: 24px; color: #a9aca7; font-size: 14px; letter-spacing: .15em; }
+footer small { display: block; margin-top: 62px; color: #666b69; font: 10px Arial, sans-serif; letter-spacing: .1em; }
+
+.role-sheet { width: min(560px, 100vw) !important; max-width: none !important; border: 0 !important; background: var(--sheet-soft) !important; padding: 0 !important; overflow: hidden; }
+.role-sheet > button { z-index: 10; top: 18px; right: 18px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #f8f5efdf !important; color: #222; opacity: 1; }
+.sheet-scroll { height: 100%; overflow-y: auto; }
+.sheet-image { position: relative; height: min(58vh, 550px); background: #ddd; }
+.sheet-image img { object-fit: cover; object-position: center 22%; }
+.sheet-header-custom { padding: 34px 38px 10px !important; }
+.sheet-header-custom > p { margin: 0; color: var(--sheet-color); font: 700 10px Arial, sans-serif; letter-spacing: .24em; }
+.sheet-header-custom [data-slot="sheet-title"] { margin-top: 12px; color: var(--sheet-ink); font-size: 52px; font-weight: 400; letter-spacing: .13em; }
+.sheet-header-custom [data-slot="sheet-description"] { margin-top: 16px; color: var(--sheet-ink); font-family: inherit; font-size: 17px; line-height: 1.9; }
+.sheet-body { padding: 18px 38px 50px; }
+.keyword-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.keyword-row span { border: 1px solid color-mix(in srgb, var(--sheet-color) 45%, transparent); padding: 7px 11px; color: var(--sheet-ink); font-size: 11px; letter-spacing: .12em; }
+.role-note { margin: 27px 0 30px; color: var(--sheet-ink); font-size: 14px; line-height: 2; letter-spacing: .08em; }
+.sheet-secondary { position: relative; aspect-ratio: .8; margin-top: 24px; overflow: hidden; }
+.sheet-secondary img { object-fit: cover; }
+.sheet-mark { margin: 36px 0 0; color: var(--sheet-color); font: 9px Arial, sans-serif; letter-spacing: .22em; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr 1fr; gap: 5vw; padding-left: 6vw; padding-right: 6vw; }
+  .featured-card { width: 43vw; }
+  .role-grid { grid-template-columns: repeat(2, 1fr); }
+  .role-card-2, .role-card-5, .role-card-8, .role-card-11 { transform: none; }
+  .role-card:nth-child(even) { transform: translateY(42px); }
+}
+
+@media (max-width: 640px) {
+  .masthead { height: 68px; padding: 0 20px; }
+  .masthead p { font-size: 8px; letter-spacing: .12em; }
+  .brand { font-size: 14px; } .brand-line { width: 24px; }
+  .hero { min-height: auto; grid-template-columns: 1fr; gap: 42px; padding: 112px 20px 72px; }
+  .hero h1 { font-size: 58px; }
+  .hero-intro { margin-top: 22px; font-size: 13px; line-height: 1.8; }
+  .hero-actions { margin-top: 28px; gap: 9px; }
+  .draw-button, .ghost-button { height: 44px; padding: 0 13px; font-size: 11px; }
+  .featured-card { width: 88vw; justify-self: center; }
+  .orbit-one { width: 85vw; height: 85vw; }
+  .gallery-section { padding: 78px 18px 100px; }
+  .section-heading { align-items: start; margin-bottom: 34px; }
+  .section-heading > p { display: none; }
+  .role-grid { grid-template-columns: 1fr; gap: 48px; }
+  .role-card:nth-child(even) { transform: none; }
+  .image-frame { aspect-ratio: .8; }
+  .card-caption strong { font-size: 25px; }
+  .card-caption em { max-width: 190px; }
+  footer { padding-top: 70px; }
+  footer small { line-height: 1.8; }
+  .sheet-header-custom { padding: 28px 24px 8px !important; }
+  .sheet-header-custom [data-slot="sheet-title"] { font-size: 42px; }
+  .sheet-body { padding: 14px 24px 42px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+.featured-card img,.image-frame img,.sheet-image img,.sheet-secondary img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}dialog{position:fixed;inset:0 0 0 auto;height:100dvh;max-height:100dvh;overflow:auto}dialog::backdrop{background:#12161e88}.role-sheet>button{position:absolute;right:18px}.role-sheet:not([open]){display:none}.sheet-scroll{height:100%;overflow-y:auto}</style><main class="atlas" id="atlas">
+      <header class="masthead">
+        <a href="#top" class="brand" aria-label="返回首页"><span>都</span><span class="brand-line" /><span>灵</span></a>
+        <p>非官方角色收藏 · 12 FACES</p>
+      </header>
+
+      <section id="top" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">✦ CHARACTER ATLAS</p>
+          <h1>她经过<br />十二种人生</h1>
+          <p class="hero-intro">一页流动的角色长廊。每一次点击，都是一次与她的重新相遇。</p>
+          <div class="hero-actions">
+            <button id="draw" class="draw-button">⚄ 抽取今日角色</button>
+            <a href="#gallery" class="ghost-button">进入长廊 ↓</a>
+          </div>
+        </div>
+
+        
+<button class="featured-card" id="featured"></button><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div></section>
+<section class="gallery-section" id="gallery"><div class="section-heading"><div><p>THE GALLERY</p><h2>角色长廊</h2></div><p>点击卡片，走近她的另一面</p></div><div class="role-grid" id="grid"></div></section>
+<footer><p>陈都灵角色图鉴</p><span>光影会谢幕，角色仍在故事里呼吸。</span><small>非官方粉丝作品 · 图片版权归原作者及相关版权方所有</small></footer>
+<dialog class="role-sheet" id="detail"><button onclick="this.parentNode.close()" aria-label="关闭档案">×</button><div class="sheet-scroll" id="info"></div></dialog></main>
+<script>const roles=[
+  { name: "叶冰裳", quote: "在这个世界上，没有人比我自己更值得我去爱。", images: ["roles/ye-bingshang-1.jpg", "roles/ye-bingshang-2.jpg"], color: "#8495b5", soft: "#edf1f8", ink: "#273247", label: "自爱", keywords: ["清醒", "克制", "自我守护"], note: "当温柔不再是义务，她终于先看见了自己。" },
+  { name: "天欢", quote: "杀。", images: ["roles/tianhuan-1.jpg", "roles/tianhuan-2.jpg"], color: "#c7a45b", soft: "#f7f1e4", ink: "#332817", label: "锋芒", keywords: ["骄矜", "决绝", "神女"], note: "圣洁与危险并生，一字落下，万籁俱寂。" },
+  { name: "乔婉娩", quote: "这天底下的大义，不就是这一件件小事堆起来的。", images: ["roles/qiao-wanmian.jpg"], color: "#c68f9e", soft: "#faeef1", ink: "#4b2630", label: "仁心", keywords: ["温柔", "通透", "侠义"], note: "她的大义没有高声宣告，只落在每一件具体的小事里。" },
+  { name: "萧妍", quote: "做皇后，一切尊荣只能来自你的宠爱。可是做太后，本宫的权力只会掌握在自己手里。", images: ["roles/xiao-yan.jpg"], color: "#bd713f", soft: "#faeee6", ink: "#482719", label: "掌权", keywords: ["野心", "谋略", "自主"], note: "她不等待被赋予位置，而要成为权力本身。" },
+  { name: "李珥", quote: "上帝作证，我是个好姑娘。", images: ["roles/li-er.jpg"], color: "#3769a6", soft: "#eaf1fa", ink: "#18304f", label: "青春", keywords: ["青涩", "倔强", "真诚"], note: "白衬衫、蓝衣领，和一句青春里未曾褪色的辩白。" },
+  { name: "兰夫人", quote: "春水碧于天，画船听雨眠。", images: ["roles/lan-furen-1.jpg", "roles/lan-furen-2.jpg"], color: "#286e73", soft: "#e5f1f0", ink: "#15393b", label: "听雨", keywords: ["幽静", "诗意", "深情"], note: "一身青碧行过雨雪，像一阙没有写完的江南词。" },
+  { name: "冯衡", quote: "雨好大，太阳都看不见了。", images: ["roles/feng-heng-1.jpg", "roles/feng-heng-2.jpg"], color: "#6f665b", soft: "#f0ede9", ink: "#302d29", label: "念念", keywords: ["灵秀", "纯粹", "遗憾"], note: "雨幕遮住太阳，有些思念却因此变得更明亮。" },
+  { name: "张海沫", quote: "我叫海沫，张海沫。", images: ["roles/zhang-haimo-1.jpg", "roles/zhang-haimo-2.jpg"], color: "#6c7185", soft: "#eceef4", ink: "#292c38", label: "回声", keywords: ["坚韧", "孤勇", "旧梦"], note: "在风雪与旧时光之间，她一遍遍说出自己的名字。" },
+  { name: "镜妖", quote: "我与你的新娘，谁美？", images: ["roles/jing-yao.jpg"], color: "#9e2630", soft: "#f7e6e7", ink: "#3f0d12", label: "魅影", keywords: ["妖冶", "诡谲", "夺目"], note: "镜面浮光，她既是问题，也是无法移开的答案。" },
+  { name: "庄寒雁", quote: "母亲。", images: ["roles/zhuang-hanyan-1.jpg", "roles/zhuang-hanyan-2.jpg"], color: "#789669", soft: "#edf3e9", ink: "#2a3c25", label: "归家", keywords: ["沉静", "坚韧", "藏锋"], note: "千言万语收进两个字里，柔软也是她最深的力量。" },
+  { name: "雾妄言", quote: "不再依赖姐姐，算长大吗？", images: ["roles/wu-wangyan.jpg"], color: "#344a6a", soft: "#e8edf4", ink: "#172337", label: "成长", keywords: ["依恋", "成长", "冷月"], note: "独立不是忘记依赖，而是带着爱走向自己的路。" },
+  { name: "月啼暇", quote: "把法宝交出来。", images: ["roles/yue-tixia.jpg"], color: "#87933c", soft: "#f2f4e4", ink: "#353b17", label: "灵动", keywords: ["俏皮", "鲜活", "果敢"], note: "春芽般明亮，出场就带着不容拒绝的生命力。" },
+];
+const el=id=>document.getElementById(id)
+let cur=0
+function view(i){
+ const r=roles[i],d=el('detail')
+ d.style.cssText='--sheet-soft:'+r.soft+';--sheet-color:'+r.color+';--sheet-ink:'+r.ink
+ el('info').innerHTML=`<div class="sheet-image"><img src="${r.images[0]}"></div><header class="sheet-header-custom"><p>${r.label} · CHARACTER FILE</p><h2>${r.name}</h2><p>“${r.quote}”</p></header><div class="sheet-body"><div class="keyword-row">${r.keywords.map(w=>'<span>'+w+'</span>').join('')}</div><p class="role-note">${r.note}</p>${r.images[1]?'<div class="sheet-secondary"><img src="'+r.images[1]+'"></div>':''}</div>`
+ d.showModal();el('info').scrollTop=0
+}
+function pick(i){cur=i;let r=roles[i];el('atlas').style.setProperty('--accent',r.color);el('featured').innerHTML=`<img alt="${r.name}" src="${r.images[0]}"><span class="featured-wash" style="background:linear-gradient(transparent 48%,${r.ink}ee)"></span><span class="featured-index">TODAY / ${i+1}</span><span class="featured-info"><small>${r.label}</small><strong>${r.name}</strong><em>“${r.quote}”</em></span>`}
+el('draw').onclick=()=>pick((cur+1+Math.floor(Math.random()*(roles.length-1)))%roles.length)
+el('featured').onclick=()=>view(cur);pick(0)
+roles.forEach((r,i)=>{let b=document.createElement('button');b.className='role-card role-card-'+(i+1);b.style.cssText='--role-color:'+r.color+';--role-soft:'+r.soft;b.innerHTML=`<span class="image-frame"><img loading="lazy" src="${r.images[0]}"><span class="card-number">${i+1}</span><span class="card-label">${r.label}</span></span><span class="card-caption"><strong>${r.name}</strong><em>“${r.quote}”</em><span>展开角色档案 →</span></span>`;b.onclick=()=>view(i);el('grid').append(b)})
+</script></html>
