@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>历史人物原型测试</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: #f3ecdb;
+        --sheet: #faf5e9;
+        --card: #fffdf6;
+        --ink: #2e2a22;
+        --ink-2: #6f6450;
+        --line: #ddd0b4;
+        --line-soft: #e9dfc9;
+        --red: #a83a2c;
+        --red-deep: #8c2f22;
+        --gold: #a9853f;
+        --shadow: 0 18px 50px rgba(84, 66, 38, 0.16);
+        --noise-opacity: 0.5;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #171512;
+          --sheet: #211e19;
+          --card: #29251f;
+          --ink: #ede4d1;
+          --ink-2: #b3a88d;
+          --line: #4b4333;
+          --line-soft: #383126;
+          --red: #c8503c;
+          --red-deep: #d96a54;
+          --gold: #c9a55f;
+          --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+          --noise-opacity: 0.25;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+        line-height: 1.75;
+        padding: 18px 14px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      button { font-family: inherit; cursor: pointer; }
+      button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+      .sheet {
+        position: relative;
+        max-width: 760px;
+        margin: 0 auto;
+        background-color: var(--sheet);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow), inset 0 0 0 6px var(--sheet), inset 0 0 0 7px var(--line-soft);
+        padding: 44px 34px 36px;
+      }
+      @media (max-width: 560px) {
+        body { padding: 10px 8px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .sheet { padding: 32px 20px 28px; }
+      }
+
+      .side-text {
+        position: absolute; top: 64px;
+        writing-mode: vertical-rl;
+        letter-spacing: 0.55em;
+        font-size: 13px; color: var(--ink-2);
+        display: none;
+      }
+      .side-text.left { left: 18px; }
+      .side-text.right { right: 18px; }
+      @media (min-width: 900px) { .side-text { display: block; } }
+
+      .seal {
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--red); color: #f8efe0;
+        font-weight: 700; line-height: 1.15;
+        border-radius: 4px;
+        transform: rotate(-3deg);
+        box-shadow: inset 0 0 0 1.5px rgba(248, 239, 224, 0.55);
+        user-select: none;
+      }
+
+      /* ---------- cover ---------- */
+      .cover { text-align: center; }
+      .cover-eyebrow {
+        font-size: 13px; letter-spacing: 0.5em; text-indent: 0.5em;
+        color: var(--ink-2); margin: 6px 0 18px;
+      }
+      .cover-title {
+        font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+        font-weight: 400;
+        font-size: clamp(52px, 13vw, 92px);
+        line-height: 1.18; margin: 0; letter-spacing: 0.04em;
+      }
+      .cover-title .accent { color: var(--red); }
+      .cover-seal-row { margin: 20px 0 6px; }
+      .cover-seal-row .seal { width: 46px; height: 46px; font-size: 17px; padding: 4px; }
+      .cover-lede {
+        max-width: 520px; margin: 18px auto 0;
+        font-size: 16.5px; color: var(--ink); text-align: justify;
+      }
+      .cover-lede strong { color: var(--red-deep); }
+      .cover-meta {
+        display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+        margin: 26px 0 4px; padding: 0; list-style: none;
+      }
+      .cover-meta li {
+        border: 1px solid var(--line); border-radius: 999px;
+        padding: 5px 16px; font-size: 13.5px; color: var(--ink-2);
+        background: var(--card);
+      }
+      .names-title {
+        margin: 34px 0 14px; font-size: 13px; letter-spacing: 0.45em; text-indent: 0.45em; color: var(--ink-2);
+        display: flex; align-items: center; gap: 14px; justify-content: center;
+      }
+      .names-title::before, .names-title::after {
+        content: ""; height: 1px; width: 56px; background: var(--line);
+      }
+      .names-grid {
+        display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+        max-width: 560px; margin: 0 auto;
+      }
+      @media (max-width: 560px) { .names-grid { grid-template-columns: repeat(5, 1fr); gap: 7px; } }
+      .names-grid span {
+        border: 1px solid var(--line-soft); background: var(--card);
+        padding: 10px 2px; font-size: 15.5px; font-weight: 600; letter-spacing: 0.08em;
+      }
+      @media (max-width: 400px) { .names-grid span { font-size: 13.5px; padding: 8px 1px; } }
+      .dims-line { margin: 22px 0 0; font-size: 14px; color: var(--ink-2); letter-spacing: 0.12em; }
+      .dims-line b { color: var(--ink); font-weight: 700; }
+
+      .btn-primary {
+        display: inline-block; margin-top: 32px;
+        background: var(--red); color: #fbf3e4; border: none;
+        font-size: 18px; font-weight: 700; letter-spacing: 0.35em; text-indent: 0.35em;
+        padding: 15px 52px; border-radius: 3px; min-height: 54px;
+        box-shadow: 0 8px 22px rgba(140, 47, 34, 0.28);
+        transition: background 0.2s ease, transform 0.15s ease;
+      }
+      .btn-primary:hover { background: var(--red-deep); }
+      .btn-primary:active { transform: translateY(1px); }
+      .btn-ghost {
+        display: inline-block; background: transparent; color: var(--ink);
+        border: 1px solid var(--line); border-radius: 3px;
+        font-size: 15px; font-weight: 600; letter-spacing: 0.18em; text-indent: 0.18em;
+        padding: 12px 30px; min-height: 48px;
+        transition: border-color 0.2s ease, color 0.2s ease;
+      }
+      .btn-ghost:hover { border-color: var(--red); color: var(--red-deep); }
+
+      .fineprint {
+        margin: 30px auto 0; max-width: 520px;
+        font-size: 12.5px; color: var(--ink-2); line-height: 1.8;
+      }
+
+      /* ---------- quiz ---------- */
+      .quiz-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+      .quiz-count { font-size: 14px; color: var(--ink-2); letter-spacing: 0.15em; }
+      .quiz-count b { color: var(--red-deep); font-size: 20px; }
+      .quiz-back {
+        background: none; border: none; color: var(--ink-2);
+        font-size: 14px; padding: 8px 4px; min-height: 40px; letter-spacing: 0.1em;
+      }
+      .quiz-back:hover { color: var(--red-deep); }
+      .quiz-back[disabled] { opacity: 0.35; cursor: default; }
+      .progress { height: 3px; background: var(--line-soft); margin: 10px 0 36px; border-radius: 2px; overflow: hidden; }
+      .progress-bar { height: 100%; width: 0; background: var(--red); border-radius: 2px; transition: width 0.35s ease; }
+      .question {
+        font-size: clamp(20px, 5.4vw, 25px); font-weight: 700; line-height: 1.65;
+        margin: 0 0 26px; min-height: 2.2em;
+      }
+      .options { display: grid; gap: 12px; }
+      .option {
+        display: flex; align-items: center; gap: 14px; text-align: left;
+        width: 100%; min-height: 58px;
+        background: var(--card); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 4px;
+        padding: 13px 16px; font-size: 16px; line-height: 1.6;
+        transition: border-color 0.18s ease, background 0.18s ease;
+      }
+      .option:hover { border-color: var(--red); }
+      .option .mark {
+        flex: none; width: 30px; height: 30px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1px solid var(--line); border-radius: 50%;
+        font-size: 14px; font-weight: 700; color: var(--ink-2);
+        transition: all 0.18s ease;
+      }
+      .option.selected { border-color: var(--red); background: color-mix(in srgb, var(--red) 7%, var(--card)); }
+      .option.selected .mark { background: var(--red); border-color: var(--red); color: #fbf3e4; }
+      .quiz-hint { margin-top: 22px; font-size: 13px; color: var(--ink-2); text-align: center; letter-spacing: 0.08em; }
+
+      .fade-in { animation: fadeIn 0.35s ease both; }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        .fade-in { animation: none; }
+        .progress-bar { transition: none; }
+      }
+
+      /* ---------- result ---------- */
+      .result-head { text-align: center; }
+      .result-eyebrow { font-size: 13px; letter-spacing: 0.5em; text-indent: 0.5em; color: var(--ink-2); margin: 4px 0 10px; }
+      .result-name {
+        font-family: "Ma Shan Zheng", "Noto Serif SC", serif; font-weight: 400;
+        font-size: clamp(64px, 17vw, 110px); line-height: 1.15; margin: 0;
+      }
+      .result-era { margin: 8px 0 0; font-size: 14.5px; color: var(--ink-2); letter-spacing: 0.25em; text-indent: 0.25em; }
+      .result-verdict {
+        margin: 22px auto 0; max-width: 480px;
+        font-size: clamp(18px, 5vw, 21px); font-weight: 700; line-height: 1.7;
+      }
+      .result-verdict::before { content: "「"; color: var(--red); }
+      .result-verdict::after { content: "」"; color: var(--red); }
+      .match-row { margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+      .match-badge {
+        border: 1px solid var(--red); color: var(--red-deep);
+        padding: 5px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em;
+      }
+      .second-match { font-size: 14px; color: var(--ink-2); }
+      .second-match b { color: var(--ink); }
+
+      .section { margin-top: 42px; }
+      .section-title {
+        display: flex; align-items: center; gap: 12px;
+        font-size: 17px; font-weight: 900; letter-spacing: 0.3em; margin: 0 0 18px;
+      }
+      .section-title .seal { width: 26px; height: 26px; font-size: 14px; flex: none; }
+      .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+      .why-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+      .why-list li {
+        display: flex; gap: 14px; align-items: flex-start;
+        background: var(--card); border: 1px solid var(--line-soft);
+        padding: 16px 18px; font-size: 15.5px; text-align: justify;
+      }
+      .why-list .num {
+        flex: none; font-family: "Ma Shan Zheng", serif; font-size: 24px;
+        color: var(--red); line-height: 1.3; width: 28px; text-align: center;
+      }
+      .personal-line { margin: 16px 2px 0; font-size: 14.5px; color: var(--ink-2); }
+      .personal-line b { color: var(--red-deep); }
+
+      .radar-wrap { display: grid; grid-template-columns: 1fr; gap: 8px; justify-items: center; }
+      .radar-wrap svg { max-width: 380px; width: 100%; height: auto; }
+      .radar-legend { display: flex; gap: 22px; font-size: 13px; color: var(--ink-2); }
+      .radar-legend .swatch { display: inline-block; width: 22px; height: 3px; vertical-align: middle; margin-right: 7px; border-radius: 2px; }
+
+      .dim-bars { display: grid; gap: 12px; margin-top: 22px; }
+      .dim-row { display: grid; grid-template-columns: 52px 1fr 46px; align-items: center; gap: 12px; font-size: 14.5px; }
+      .dim-row .dim-name { font-weight: 700; letter-spacing: 0.2em; }
+      .dim-track { height: 8px; background: var(--line-soft); border-radius: 4px; overflow: hidden; }
+      .dim-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--red)); border-radius: 4px; transition: width 0.8s ease; }
+      .dim-row .dim-val { text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+      .dim-desc { grid-column: 2 / 4; font-size: 12.5px; color: var(--ink-2); margin-top: -6px; }
+
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+      .trait-card { border: 1px solid var(--line-soft); background: var(--card); padding: 18px 20px; }
+      .trait-card h3 { margin: 0 0 12px; font-size: 15px; letter-spacing: 0.3em; }
+      .trait-card.strength h3 { color: var(--red-deep); }
+      .trait-card.blind h3 { color: var(--ink-2); }
+      .trait-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 15px; }
+      .trait-card li { padding-left: 18px; position: relative; }
+      .trait-card li::before {
+        content: ""; position: absolute; left: 2px; top: 0.72em;
+        width: 6px; height: 6px; transform: rotate(45deg);
+        background: var(--gold);
+      }
+      .trait-card.blind li::before { background: var(--ink-2); }
+
+      .careers { display: flex; flex-wrap: wrap; gap: 10px; }
+      .careers span {
+        border: 1px solid var(--line); background: var(--card);
+        padding: 8px 18px; border-radius: 999px; font-size: 15px; font-weight: 600;
+      }
+      .careers-note { margin: 14px 2px 0; font-size: 13.5px; color: var(--ink-2); }
+
+      .quote-block {
+        text-align: center; padding: 30px 22px;
+        border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        position: relative;
+      }
+      .quote-block .seal { position: absolute; right: 14px; bottom: 14px; width: 34px; height: 34px; font-size: 13px; padding: 3px; }
+      .quote-text { font-size: clamp(19px, 5.4vw, 23px); font-weight: 700; line-height: 1.85; margin: 0; }
+      .quote-from { margin: 12px 0 0; font-size: 13.5px; color: var(--ink-2); letter-spacing: 0.12em; }
+      .work-line { margin: 16px 0 0; font-size: 14.5px; color: var(--ink-2); }
+      .work-line b { color: var(--ink); }
+
+      .share-wrap { text-align: center; }
+      .share-canvas {
+        width: min(340px, 86vw); height: auto;
+        border: 1px solid var(--line); box-shadow: var(--shadow);
+        background: #faf5e9;
+      }
+      .share-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; }
+      .share-actions .btn-primary { margin-top: 0; font-size: 16px; padding: 13px 36px; }
+      .copy-feedback { min-height: 1.6em; margin-top: 12px; font-size: 13.5px; color: var(--red-deep); }
+
+      .result-footer { text-align: center; margin-top: 40px; }
+      .divider-ornament { text-align: center; color: var(--gold); letter-spacing: 0.8em; text-indent: 0.8em; margin: 40px 0 0; font-size: 13px; }
+
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main class="sheet">
+      <div class="side-text left" aria-hidden="true">以史为镜</div>
+      <div class="side-text right" aria-hidden="true">见自己</div>
+
+      <!-- ============ 封面 ============ -->
+      <section id="view-cover" class="cover">
+        <p class="cover-eyebrow">三十二题 · 见自己</p>
+        <h1 class="cover-title">历史人物<br /><span class="accent">原型</span>测试</h1>
+        <div class="cover-seal-row"><span class="seal" aria-hidden="true">原型</span></div>
+        <p class="cover-lede">
+          如果把你放回历史长河，你会是哪一种人？是醉里挑灯看剑的辛弃疾，还是采菊东篱下的陶渊明？
+          本测试以<strong>三十二道情境题</strong>，从六个维度勾勒你的性情轮廓，再与十位历史人物原型比对，
+          找出与你最契合的那一位——以及他（她）留给你的强项、盲点与人生提示。
+        </p>
+        <ul class="cover-meta">
+          <li>32 道情境题</li>
+          <li>约 6 分钟</li>
+          <li>10 位人物原型</li>
+          <li>答完即出报告</li>
+        </ul>
+
+        <p class="names-title">十 位 原 型</p>
+        <div class="names-grid" aria-label="十位历史人物原型">
+          <span>苏轼</span><span>李白</span><span>武则天</span><span>诸葛亮</span><span>王阳明</span>
+          <span>李清照</span><span>陶渊明</span><span>张居正</span><span>花木兰</span><span>辛弃疾</span>
+        </div>
+        <p class="dims-line">六个维度 · <b>豁达</b> / <b>野心</b> / <b>谋略</b> / <b>隐逸</b> / <b>才情</b> / <b>担当</b></p>
+
+        <button type="button" class="btn-primary" id="btn-start">开始测试</button>
+        <p class="fineprint">
+          凭第一感觉作答即可，没有对错。性格原型自测，仅供参考，18 岁以上使用。
+          本测试为原创娱乐自测，不构成心理诊断或职业建议。
+        </p>
+      </section>
+
+      <!-- ============ 答题 ============ -->
+      <section id="view-quiz" hidden>
+        <div class="quiz-top">
+          <span class="quiz-count">第 <b id="quiz-current">1</b> 题 / 共 32 题</span>
+          <button type="button" class="quiz-back" id="btn-back" disabled>← 上一题</button>
+        </div>
+        <div class="progress" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0" id="progress">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div id="quiz-body">
+          <h2 class="question" id="question-text"></h2>
+          <div class="options" id="options"></div>
+        </div>
+        <p class="quiz-hint">凭第一感觉选，选完自动进入下一题</p>
+      </section>
+
+      <!-- ============ 结果 ============ -->
+      <section id="view-result" hidden>
+        <div class="result-head">
+          <p class="result-eyebrow">你 的 原 型 是</p>
+          <h2 class="result-name" id="result-name"></h2>
+          <p class="result-era" id="result-era"></p>
+          <p class="result-verdict" id="result-verdict"></p>
+          <div class="match-row">
+            <span class="match-badge" id="result-match"></span>
+            <span class="second-match" id="result-second"></span>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3 class="section-title"><span class="seal" aria-hidden="true">像</span>为什么像你</h3>
+          <ol class="why-list" id="why-list"></ol>
+          <p class="personal-line" id="personal-line"></p>
+        </div>
+
+        <div class="section">
+          <h3 class="section-title"><span class="seal" aria-hidden="true">维</span>你的六维轮廓</h3>
+          <div class="radar-wrap">
+            <div id="radar"></div>
+            <div class="radar-legend">
+              <span><span class="swatch" style="background: var(--red)"></span>你</span>
+              <span><span class="swatch" style="background: var(--gold)"></span><span id="radar-figure-name"></span>的原型</span>
+            </div>
+          </div>
+          <div class="dim-bars" id="dim-bars"></div>
+        </div>
+
+        <div class="section">
+          <h3 class="section-title"><span class="seal" aria-hidden="true">衡</span>强项与盲点</h3>
+          <div class="two-col">
+            <div class="trait-card strength">
+              <h3>你的强项</h3>
+              <ul id="strength-list"></ul>
+            </div>
+            <div class="trait-card blind">
+              <h3>留意盲点</h3>
+              <ul id="blind-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3 class="section-title"><span class="seal" aria-hidden="true">业</span>适合的现代方向</h3>
+          <div class="careers" id="career-list"></div>
+          <p class="careers-note">方向仅供参考：原型提示的是你的性情倾向，真正的路，还要结合你的经历与热爱去选。</p>
+        </div>
+
+        <div class="section">
+          <div class="quote-block">
+            <p class="quote-text" id="quote-text"></p>
+            <p class="quote-from" id="quote-from"></p>
+            <p class="work-line" id="work-line"></p>
+            <span class="seal" id="quote-seal" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="section share-wrap">
+          <h3 class="section-title"><span class="seal" aria-hidden="true">享</span>分享卡</h3>
+          <canvas class="share-canvas" id="share-canvas" width="1080" height="1440" aria-label="分享卡预览"></canvas>
+          <div class="share-actions">
+            <button type="button" class="btn-primary" id="btn-download">下载分享卡</button>
+            <button type="button" class="btn-ghost" id="btn-copy">复制结果文案</button>
+          </div>
+          <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+        </div>
+
+        <p class="divider-ornament" aria-hidden="true">◆ ◆ ◆</p>
+        <div class="result-footer">
+          <button type="button" class="btn-ghost" id="btn-restart">再测一次</button>
+          <p class="fineprint">
+            性格原型自测，仅供参考，18 岁以上使用。本测试为原创娱乐自测，
+            人物解读为性情原型演绎，不构成心理诊断、职业建议或历史定论。
+          </p>
+        </div>
+      </section>
+    </main>
+    <script>
+      "use strict";
+
+      var DIMS = [
+        { key: "open",     name: "豁达", desc: "逆境中的松弛感" },
+        { key: "ambition", name: "野心", desc: "想站到更高的地方" },
+        { key: "strategy", name: "谋略", desc: "先想清楚，再出手" },
+        { key: "retreat",  name: "隐逸", desc: "与世界保持距离" },
+        { key: "talent",   name: "才情", desc: "感受力与表达欲" },
+        { key: "duty",     name: "担当", desc: "该扛的事自己扛" }
+      ];
+      var DIM_NAME = {};
+      DIMS.forEach(function (d) { DIM_NAME[d.key] = d.name; });
+
+      /* 32 道原创情境题。w 为维度权重：主维度 2 分，次维度 1 分。 */
+      var QUESTIONS = [
+        { q: "团队项目临近截止，进度却卡住了，你会先做什么？", opts: [
+          { t: "把任务拆开排个优先级，逐个推进", w: { strategy: 2, duty: 1 } },
+          { t: "站出来兜底，先把窟窿补上再说", w: { duty: 2 } },
+          { t: "招呼大家先吃点好的，回来再想办法", w: { open: 2 } },
+          { t: "停下来想想：这件事到底值不值得这样拼", w: { retreat: 2, strategy: 1 } }
+        ]},
+        { q: "朋友深夜打来电话，哭诉刚失恋了。你更可能？", opts: [
+          { t: "陪她聊到天亮，什么都不用解决，陪着就好", w: { duty: 2, open: 1 } },
+          { t: "帮她复盘这段关系，问题到底出在哪", w: { strategy: 2 } },
+          { t: "约她明天吃火锅唱歌，先痛痛快快一场", w: { open: 2, talent: 1 } },
+          { t: "写一段话或一首歌送给她，把心意放进作品里", w: { talent: 2 } }
+        ]},
+        { q: "突然拿到一笔一万元的意外之财，你会怎么用？", opts: [
+          { t: "投入学习或副业，让它生出更多可能", w: { ambition: 2, strategy: 1 } },
+          { t: "请家人朋友吃顿大餐，快乐要分享", w: { open: 2, duty: 1 } },
+          { t: "存起来，给未来留一份底气", w: { strategy: 2 } },
+          { t: "去一趟一直想去的旅行", w: { retreat: 2, talent: 1 } }
+        ]},
+        { q: "被领导当众批评，你觉得有点冤。你的反应是？", opts: [
+          { t: "当场平静回应，事后认真复盘改进", w: { duty: 2, strategy: 1 } },
+          { t: "记在心里：总有一天要证明自己", w: { ambition: 2 } },
+          { t: "下班去运动、吃好吃的，很快翻篇", w: { open: 2 } },
+          { t: "回家写日记，把情绪写成文字", w: { talent: 2, retreat: 1 } }
+        ]},
+        { q: "你理想中的周末是？", opts: [
+          { t: "一个人去山里或湖边发呆", w: { retreat: 2, open: 1 } },
+          { t: "和朋友组局，热热闹闹过一天", w: { open: 2 } },
+          { t: "推进自己的副业或作品", w: { ambition: 2, talent: 1 } },
+          { t: "整理房间、做计划，把生活理顺", w: { strategy: 2, duty: 1 } }
+        ]},
+        { q: "一个很大的机会摆在面前，但成功率只有三成。你会？", opts: [
+          { t: "先算清代价和退路，再做决定", w: { strategy: 2 } },
+          { t: "三成也够了，冲了再说", w: { ambition: 2, open: 1 } },
+          { t: "先想失败了能不能承受，能就上", w: { duty: 2 } },
+          { t: "机会再大，不合心意也不去", w: { retreat: 2 } }
+        ]},
+        { q: "你最受不了哪种状态？", opts: [
+          { t: "被人看轻、屈居人下", w: { ambition: 2 } },
+          { t: "生活一成不变、毫无波澜", w: { talent: 2, open: 1 } },
+          { t: "事情失控、没有计划", w: { strategy: 2 } },
+          { t: "被迫社交、没有独处时间", w: { retreat: 2 } }
+        ]},
+        { q: "朋友们对你的评价，更接近哪一句？", opts: [
+          { t: "靠谱，有事找你准没错", w: { duty: 2 } },
+          { t: "有趣，跟你在一起很放松", w: { open: 2, talent: 1 } },
+          { t: "有主意，关键时刻拿得定主意", w: { strategy: 2, ambition: 1 } },
+          { t: "有才华，想法总是与众不同", w: { talent: 2 } }
+        ]},
+        { q: "如果可以选一种人生，你选？", opts: [
+          { t: "站在高处，改变很多人的生活", w: { ambition: 2, duty: 1 } },
+          { t: "游历四方，把见闻写下来", w: { talent: 2, retreat: 1 } },
+          { t: "守着小院和喜欢的人，岁月静好", w: { retreat: 2, open: 1 } },
+          { t: "成为某个领域的权威专家", w: { ambition: 2, strategy: 1 } }
+        ]},
+        { q: "看到不公平的事发生在陌生人身上，你会？", opts: [
+          { t: "站出来说句话，哪怕有点麻烦", w: { duty: 2 } },
+          { t: "想想有没有更有效的解决办法", w: { strategy: 2 } },
+          { t: "心里难受很久，想写点什么", w: { talent: 2, duty: 1 } },
+          { t: "叹口气，世道如此，先顾好自己", w: { retreat: 2, open: 1 } }
+        ]},
+        { q: "你的桌面或房间通常是？", opts: [
+          { t: "井井有条，东西各归其位", w: { strategy: 2 } },
+          { t: "随性堆放，但自己找得到", w: { open: 2 } },
+          { t: "有很多书和自己喜欢的小物件", w: { talent: 2, retreat: 1 } },
+          { t: "贴着目标清单和给自己打气的话", w: { ambition: 2 } }
+        ]},
+        { q: "学一样新东西时，你更像？", opts: [
+          { t: "先看全貌和框架，再深入细节", w: { strategy: 2 } },
+          { t: "直接上手，边做边学", w: { ambition: 2, open: 1 } },
+          { t: "找个安静地方慢慢琢磨", w: { retreat: 2 } },
+          { t: "想做出点作品，拿给人看", w: { talent: 2, ambition: 1 } }
+        ]},
+        { q: "升职机会出现，但要和好朋友竞争。你会？", opts: [
+          { t: "公平竞争，各凭本事", w: { ambition: 2, duty: 1 } },
+          { t: "主动让一步，友情更重要", w: { open: 2, retreat: 1 } },
+          { t: "先和朋友坦诚聊聊，再做决定", w: { duty: 2, strategy: 1 } },
+          { t: "先想清楚：这个位置真是我想要的吗", w: { strategy: 2, retreat: 1 } }
+        ]},
+        { q: "深夜睡不着时，你脑子里多是？", opts: [
+          { t: "明天的计划和待办事项", w: { strategy: 2, duty: 1 } },
+          { t: "白天没说出口的话、没写完的想法", w: { talent: 2 } },
+          { t: "人生方向：我到底想成为什么样的人", w: { ambition: 2, retreat: 1 } },
+          { t: "什么都不想，放空听听夜里的声音", w: { retreat: 2, open: 1 } }
+        ]},
+        { q: "旅行时你更喜欢？", opts: [
+          { t: "做足攻略，行程精确到小时", w: { strategy: 2 } },
+          { t: "随走随停，跟着感觉走", w: { open: 2, talent: 1 } },
+          { t: "去人少的地方，住上十天半月", w: { retreat: 2 } },
+          { t: "打卡地标，拍出大片发朋友圈", w: { ambition: 2, talent: 1 } }
+        ]},
+        { q: "别人夸你时，你最希望听到哪一句？", opts: [
+          { t: "“你真的很有担当”", w: { duty: 2 } },
+          { t: "“你活得好通透”", w: { open: 2 } },
+          { t: "“你太有才华了”", w: { talent: 2 } },
+          { t: "“你将来一定能成大事”", w: { ambition: 2 } }
+        ]},
+        { q: "团队里出现矛盾，你通常会？", opts: [
+          { t: "出面调停，把话说开", w: { duty: 2, strategy: 1 } },
+          { t: "私下找每个人聊，摸清症结", w: { strategy: 2 } },
+          { t: "用幽默化解，气氛先缓下来", w: { open: 2, talent: 1 } },
+          { t: "不掺和，做好自己的事", w: { retreat: 2 } }
+        ]},
+        { q: "如果被迫离开现在的城市或工作，你的第一反应？", opts: [
+          { t: "正好，换个地方重新开始", w: { open: 2, ambition: 1 } },
+          { t: "先评估新机会的利弊再走", w: { strategy: 2 } },
+          { t: "舍不得，但该扛的责任不能丢", w: { duty: 2 } },
+          { t: "去个安静小城，过慢生活", w: { retreat: 2, talent: 1 } }
+        ]},
+        { q: "你对“成功”的定义更接近？", opts: [
+          { t: "影响力：让更多人因为我而改变", w: { ambition: 2, duty: 1 } },
+          { t: "自由：想做什么就做什么", w: { retreat: 2, open: 1 } },
+          { t: "作品：留下点拿得出手的东西", w: { talent: 2 } },
+          { t: "安稳：家人健康，生活有序", w: { duty: 2, strategy: 1 } }
+        ]},
+        { q: "看到别人比自己过得好时，你会？", opts: [
+          { t: "暗暗较劲：我也可以", w: { ambition: 2 } },
+          { t: "真心替他高兴，各有各的路", w: { open: 2 } },
+          { t: "研究他做对了什么，学过来", w: { strategy: 2 } },
+          { t: "没什么感觉，自己的节奏最重要", w: { retreat: 2 } }
+        ]},
+        { q: "你更愿意把钱花在？", opts: [
+          { t: "课程、设备，投资自己", w: { ambition: 2, strategy: 1 } },
+          { t: "美食、旅行，体验当下", w: { open: 2, talent: 1 } },
+          { t: "书、乐器、展览，滋养精神", w: { talent: 2, retreat: 1 } },
+          { t: "家人和朋友身上", w: { duty: 2 } }
+        ]},
+        { q: "做重要决定前，你的习惯是？", opts: [
+          { t: "列利弊清单，算清楚再选", w: { strategy: 2 } },
+          { t: "跟着直觉走，错了也不后悔", w: { open: 2, ambition: 1 } },
+          { t: "想想对身边人的影响", w: { duty: 2 } },
+          { t: "独处几天，听听内心的声音", w: { retreat: 2, talent: 1 } }
+        ]},
+        { q: "如果人生是一本书，你希望它是？", opts: [
+          { t: "波澜壮阔的史诗", w: { ambition: 2, talent: 1 } },
+          { t: "温暖治愈的散文", w: { open: 2, retreat: 1 } },
+          { t: "逻辑严密的传记", w: { strategy: 2 } },
+          { t: "流传后世的诗集", w: { talent: 2 } }
+        ]},
+        { q: "朋友借钱迟迟不还，你会？", opts: [
+          { t: "直接开口要，规矩就是规矩", w: { duty: 2 } },
+          { t: "委婉提醒，给他留个台阶", w: { strategy: 2, open: 1 } },
+          { t: "算了，就当看清一个人", w: { open: 2, retreat: 1 } },
+          { t: "以后不再借，但也不撕破脸", w: { retreat: 2, strategy: 1 } }
+        ]},
+        { q: "你最欣赏哪种人？", opts: [
+          { t: "逆境中依然笑得出来的人", w: { open: 2 } },
+          { t: "目标明确、步步为营的人", w: { strategy: 2, ambition: 1 } },
+          { t: "为信念坚持到底的人", w: { duty: 2, ambition: 1 } },
+          { t: "才华横溢、活得热烈的人", w: { talent: 2, open: 1 } }
+        ]},
+        { q: "工作中你最在意什么？", opts: [
+          { t: "成长空间和晋升通道", w: { ambition: 2 } },
+          { t: "团队氛围和人情味", w: { open: 2, duty: 1 } },
+          { t: "自主权，别管我太多", w: { retreat: 2 } },
+          { t: "能做出有美感、有表达的东西", w: { talent: 2 } }
+        ]},
+        { q: "假如可以回到过去改变一件事，你选？", opts: [
+          { t: "抓住那个错过的机会", w: { ambition: 2 } },
+          { t: "对某个人好好说声谢谢或对不起", w: { duty: 2, open: 1 } },
+          { t: "不改变，经历都是财富", w: { open: 2, retreat: 1 } },
+          { t: "更早开始做自己热爱的事", w: { talent: 2 } }
+        ]},
+        { q: "你处理压力的方式是？", opts: [
+          { t: "运动、美食、睡一觉", w: { open: 2 } },
+          { t: "拆解问题，一个个解决", w: { strategy: 2, duty: 1 } },
+          { t: "独处，远离人群充电", w: { retreat: 2 } },
+          { t: "创作，把情绪变成作品", w: { talent: 2 } }
+        ]},
+        { q: "在集体中，你更常扮演什么角色？", opts: [
+          { t: "组织者，把大家拢起来", w: { duty: 2, ambition: 1 } },
+          { t: "智囊，出主意的人", w: { strategy: 2 } },
+          { t: "气氛组，让大家开心", w: { open: 2, talent: 1 } },
+          { t: "观察者，不声不响但心里有数", w: { retreat: 2, strategy: 1 } }
+        ]},
+        { q: "对未来的想象里，最让你心动的是？", opts: [
+          { t: "站在舞台中央，被很多人看见", w: { ambition: 2, talent: 1 } },
+          { t: "有一间自己的小屋，种花喝茶", w: { retreat: 2, open: 1 } },
+          { t: "带着团队做成一件大事", w: { duty: 2, ambition: 1 } },
+          { t: "写出一部作品，流传下去", w: { talent: 2 } }
+        ]},
+        { q: "遇到很欣赏的人，你会？", opts: [
+          { t: "主动请教，想成为他那样的人", w: { ambition: 2, strategy: 1 } },
+          { t: "默默学习他的长处", w: { strategy: 2, retreat: 1 } },
+          { t: "想和他做朋友，聊聊人生", w: { open: 2, talent: 1 } },
+          { t: "欣赏就好，不必靠近", w: { retreat: 2 } }
+        ]},
+        { q: "最后，选一句最像你人生信条的话。", opts: [
+          { t: "人生得意须尽欢", w: { open: 2, talent: 1 } },
+          { t: "知行合一，事上磨练", w: { duty: 2, strategy: 1 } },
+          { t: "采菊东篱下，悠然见南山", w: { retreat: 2 } },
+          { t: "王侯将相，宁有种乎", w: { ambition: 2 } }
+        ]}
+      ];
+
+      /* 十位人物原型。profile 为六维轮廓（0–10），与答题归一化得分做轮廓匹配。 */
+      var FIGURES = [
+        {
+          name: "苏轼", era: "北宋 · 文学家、书画家",
+          verdict: "跌到谷底，也能把日子过成诗的人",
+          profile: { open: 10, ambition: 4, strategy: 6, retreat: 5, talent: 9, duty: 7 },
+          why: [
+            "遇到难事，你的第一反应不是抱怨，而是先把日子过下去——吃顿好的，睡个好觉，办法总在明天。",
+            "你对世界保持着旺盛的好奇：美食、山水、新鲜事，都能让你重新打起精神。",
+            "你心里有担当，却不把自己绑死在一条路上；此路不通，你总能拐个弯继续走。"
+          ],
+          strengths: ["逆境复原力极强，越挫越有生活气", "感染力强，身边总聚得起朋友", "兴趣广、学得快，跨界能力出众"],
+          blindspots: ["容易心软，拒绝别人很难", "计划性偏弱，兴致来了才动", "有时用豁达掩盖真正的难过"],
+          careers: ["内容创作者", "作家 / 编辑", "文旅与美食策划", "心理咨询与教练"],
+          quote: "一蓑烟雨任平生，也无风雨也无晴。",
+          quoteFrom: "苏轼《定风波》",
+          work: "《赤壁赋》《定风波》《念奴娇·赤壁怀古》"
+        },
+        {
+          name: "李白", era: "唐 · 诗人",
+          verdict: "不肯低头，偏要活得尽兴的人",
+          profile: { open: 9, ambition: 6, strategy: 2, retreat: 7, talent: 10, duty: 2 },
+          why: [
+            "你受不了被规矩和眼色束缚，宁可走一条没人走过的路，也不想活成别人的样子。",
+            "你的感受力很强，快乐和难过都来得浓烈，表达欲藏都藏不住。",
+            "你对自己有期待，却不屑于用世俗的标准证明——你要的是尽兴，不是交差。"
+          ],
+          strengths: ["想象力与表达力出众", "气场鲜明，容易被记住", "敢想敢做，不怕试错"],
+          blindspots: ["热情来得快，去得也快", "不耐烦琐事和流程", "情绪上头时容易冲动决定"],
+          careers: ["编剧", "广告创意", "独立音乐人", "自由创作者"],
+          quote: "天生我材必有用，千金散尽还复来。",
+          quoteFrom: "李白《将进酒》",
+          work: "《将进酒》《蜀道难》《梦游天姥吟留别》"
+        },
+        {
+          name: "武则天", era: "唐 · 皇帝",
+          verdict: "想要的东西，自己伸手去拿的人",
+          profile: { open: 5, ambition: 10, strategy: 9, retreat: 1, talent: 6, duty: 7 },
+          why: [
+            "你想要的东西，从不指望别人施舍——你会自己规划、自己争取、自己拿下。",
+            "你看人看事很准，知道什么时候进、什么时候忍，耐心是你的武器。",
+            "你不怕站在高处，也不怕被人议论；位置越高，你反而越冷静。"
+          ],
+          strengths: ["目标感与执行力极强", "识人用人，眼光毒辣", "抗压能力强，越难越稳"],
+          blindspots: ["控制欲强，不容易真正信任人", "把胜负看得太重，难得放松", "对亲近的人也容易用上策略"],
+          careers: ["创业者", "企业高管", "产品负责人", "公共管理"],
+          quote: "明朝游上苑，火速报春知。花须连夜发，莫待晓风吹。",
+          quoteFrom: "武则天《腊日宣诏幸上苑》",
+          work: "《腊日宣诏幸上苑》、主持编纂《臣轨》"
+        },
+        {
+          name: "诸葛亮", era: "三国 · 政治家、军事家",
+          verdict: "众人慌乱时，你已经想好了三步之后",
+          profile: { open: 5, ambition: 5, strategy: 10, retreat: 4, talent: 6, duty: 10 },
+          why: [
+            "别人还在慌，你已经在脑子里把局面推演了三遍，连退路都想好了。",
+            "答应的事你一定做到，托付给你的责任，你比自己的事还上心。",
+            "你不贪功、不张扬，习惯站在幕后，把全局握在手里。"
+          ],
+          strengths: ["逻辑与规划能力一流", "责任感强，值得托付", "情绪稳定，临危不乱"],
+          blindspots: ["事必躬亲，容易把自己累垮", "想得太多，行动有时偏慢", "不轻易表露情绪，压力都自己扛"],
+          careers: ["战略顾问", "产品经理", "运营负责人", "项目管理"],
+          quote: "鞠躬尽瘁，死而后已。",
+          quoteFrom: "诸葛亮《后出师表》",
+          work: "《出师表》《隆中对》"
+        },
+        {
+          name: "王阳明", era: "明 · 思想家、军事家",
+          verdict: "心里有光，脚下有路的人",
+          profile: { open: 9, ambition: 3, strategy: 6, retreat: 2, talent: 8, duty: 10 },
+          why: [
+            "你遇事不慌着向外找答案，而是先问自己：我心里到底怎么想？",
+            "你相信想通了就要去做，空谈对你没有吸引力，行动才是证明。",
+            "你身上有一种定力——外界越吵，你越能守住自己的节奏和原则。"
+          ],
+          strengths: ["内心强大，不易被外界左右", "知行合一，执行力强", "善于自省，成长速度快"],
+          blindspots: ["对自己要求太高，容易内耗", "有时太坚持己见，听不进劝", "不擅长表达脆弱"],
+          careers: ["教育者", "教练与咨询", "企业文化负责人", "公益组织负责人"],
+          quote: "知是行之始，行是知之成。",
+          quoteFrom: "王阳明《传习录》",
+          work: "《传习录》与心学"
+        },
+        {
+          name: "李清照", era: "宋 · 词人",
+          verdict: "柔软与锋利，长在同一个人身上",
+          profile: { open: 5, ambition: 4, strategy: 6, retreat: 6, talent: 10, duty: 7 },
+          why: [
+            "你外表温和，内里却极有主见——喜欢什么、拒绝什么，你心里门儿清。",
+            "你的感受细腻，别人一掠而过的风景和情绪，你都能品出滋味，写成文字。",
+            "真正遇到大事时，你比谁都硬气：该争的争，该断的断，绝不含糊。"
+          ],
+          strengths: ["审美与文字功底出众", "独立清醒，不随波逐流", "韧性强，低谷也能自救"],
+          blindspots: ["心思细，容易想太多", "对亲近的人要求高", "不喜欢求人，硬撑的时候多"],
+          careers: ["作家", "编辑", "策展与文化研究", "品牌文案"],
+          quote: "生当作人杰，死亦为鬼雄。",
+          quoteFrom: "李清照《夏日绝句》",
+          work: "《声声慢》《一剪梅》《夏日绝句》"
+        },
+        {
+          name: "陶渊明", era: "东晋 · 诗人",
+          verdict: "世界再吵，你自有你的南山",
+          profile: { open: 9, ambition: 2, strategy: 3, retreat: 10, talent: 7, duty: 3 },
+          why: [
+            "你对热闹和名利天然不感冒，心里一直留着一块安静的地方。",
+            "你很清楚什么对自己重要：自由、自然、喜欢的人和事，其余都可以让路。",
+            "你不争不抢，却自有一种让人羡慕的松弛——那是想通了之后的气定神闲。"
+          ],
+          strengths: ["内心自洽，不焦虑内耗", "生活审美佳，幸福感强", "看得开，放得下"],
+          blindspots: ["容易回避竞争，错过机会", "对不喜欢的事耐心为零", "有时显得不合群"],
+          careers: ["独立手作人", "自然教育", "自由撰稿", "民宿与园艺主理人"],
+          quote: "采菊东篱下，悠然见南山。",
+          quoteFrom: "陶渊明《饮酒》",
+          work: "《桃花源记》《归去来兮辞》"
+        },
+        {
+          name: "张居正", era: "明 · 政治家、改革家",
+          verdict: "明知难为，也要把事做成的人",
+          profile: { open: 4, ambition: 9, strategy: 9, retreat: 1, talent: 6, duty: 10 },
+          why: [
+            "你看问题总能看到根子上：不治标，要治本，哪怕过程很难看。",
+            "你做事有章法、有魄力，认定的方向，顶着压力也要推进到底。",
+            "你心里装着大局，个人得失排在后面——这份担当，很多人学不来。"
+          ],
+          strengths: ["改革魄力与系统思维", "抗压与决断力强", "做事落到实处，不空谈"],
+          blindspots: ["太强势，容易得罪人", "不懂示弱，累了也不说", "对效率的追求可能伤到人情"],
+          careers: ["运营负责人", "改革型管理者", "政策研究", "创业合伙人"],
+          quote: "天下之事，虑之贵详，行之贵力。",
+          quoteFrom: "张居正",
+          work: "《陈六事疏》、万历新政"
+        },
+        {
+          name: "花木兰", era: "南北朝 · 乐府诗中的女英雄",
+          verdict: "该站出来的时候，从不往后退",
+          profile: { open: 7, ambition: 2, strategy: 5, retreat: 5, talent: 3, duty: 10 },
+          why: [
+            "家人和在意的人有事，你永远是第一个站出来的那个，不计较得失。",
+            "你不爱张扬，但真到了要拼的时候，你的勇气和耐力让所有人意外。",
+            "你能扛大事，也恋小家——功成之后，你最想回到的还是平凡日子。"
+          ],
+          strengths: ["勇敢可靠，关键时刻顶得住", "吃苦耐劳，不娇气", "重情重义，护短"],
+          blindspots: ["习惯报喜不报忧", "不擅长为自己争取", "把别人的事排在自己前面太多"],
+          careers: ["医疗护理", "消防与救援", "公益项目执行", "团队骨干岗"],
+          quote: "万里赴戎机，关山度若飞。",
+          quoteFrom: "《木兰诗》",
+          work: "《木兰诗》（北朝乐府民歌）"
+        },
+        {
+          name: "辛弃疾", era: "南宋 · 词人、将领",
+          verdict: "心里有火，眼里有山河的人",
+          profile: { open: 7, ambition: 8, strategy: 6, retreat: 3, talent: 10, duty: 9 },
+          why: [
+            "你心里一直有团火：想做成点什么，想证明点什么，不甘心平平过完一生。",
+            "你是文武双全型——既有细腻的感受力，又有说干就干的行动力。",
+            "怀才不遇的时候你也不躺平，借着热爱继续燃烧，越挫越有劲。"
+          ],
+          strengths: ["热血与才华兼备", "行动力强，敢闯敢拼", "格局大，有家国情怀"],
+          blindspots: ["容易急躁，耐心不足", "理想太高，容易失落", "情绪浓烈，收不住时伤人伤己"],
+          careers: ["创业者", "市场负责人", "体育与户外行业", "内容创作者"],
+          quote: "醉里挑灯看剑，梦回吹角连营。",
+          quoteFrom: "辛弃疾《破阵子》",
+          work: "《破阵子》《青玉案·元夕》《永遇乐·京口北固亭怀古》"
+        }
+      ];
+
+      /* ---------- 计分 ---------- */
+      // 每维的理论最高分（逐题取该维最大权重之和），用于归一化，消除选项分布偏差
+      var MAX_SCORE = {};
+      DIMS.forEach(function (d) { MAX_SCORE[d.key] = 0; });
+      QUESTIONS.forEach(function (q) {
+        DIMS.forEach(function (d) {
+          var best = 0;
+          q.opts.forEach(function (o) { best = Math.max(best, o.w[d.key] || 0); });
+          MAX_SCORE[d.key] += best;
+        });
+      });
+
+      function computeScores(answers) {
+        var raw = {};
+        DIMS.forEach(function (d) { raw[d.key] = 0; });
+        answers.forEach(function (optIdx, qi) {
+          var w = QUESTIONS[qi].opts[optIdx].w;
+          Object.keys(w).forEach(function (k) { raw[k] += w[k]; });
+        });
+        var norm = {};
+        DIMS.forEach(function (d) { norm[d.key] = MAX_SCORE[d.key] ? raw[d.key] / MAX_SCORE[d.key] : 0; });
+        return norm;
+      }
+
+      // 中心化相关匹配：比较六维轮廓的形状（哪几项突出、哪几项收敛），
+      // 而不是绝对分值，避免"每项都中等"的人总是匹配到最均衡的原型。
+      function profileCorr(scores, profile) {
+        var a = DIMS.map(function (d) { return scores[d.key]; });
+        var b = DIMS.map(function (d) { return profile[d.key] / 10; });
+        var ma = a.reduce(function (s, x) { return s + x; }, 0) / a.length;
+        var mb = b.reduce(function (s, x) { return s + x; }, 0) / b.length;
+        var dot = 0, na = 0, nb = 0;
+        for (var i = 0; i < a.length; i++) {
+          var x = a[i] - ma, y = b[i] - mb;
+          dot += x * y; na += x * x; nb += y * y;
+        }
+        if (!na || !nb) return 0;
+        return dot / (Math.sqrt(na) * Math.sqrt(nb));
+      }
+
+      function matchFigures(scores) {
+        return FIGURES.map(function (f) {
+          return { figure: f, sim: profileCorr(scores, f.profile) };
+        }).sort(function (a, b) { return b.sim - a.sim; });
+      }
+
+      // 相关系数映射为展示用的契合度百分比
+      function matchPct(sim) {
+        return Math.max(68, Math.min(98, Math.round(72 + sim * 26)));
+      }
+
+      /* ---------- 页面流程 ---------- */
+      var answers = new Array(QUESTIONS.length).fill(-1);
+      var current = 0;
+      var lastResult = null;
+      var MARKS = ["甲", "乙", "丙", "丁"];
+      var CN_NUM = ["一", "二", "三"];
+
+      function $(id) { return document.getElementById(id); }
+      function show(viewId) {
+        ["view-cover", "view-quiz", "view-result"].forEach(function (id) {
+          $(id).hidden = id !== viewId;
+        });
+        window.scrollTo({ top: 0 });
+      }
+
+      function renderQuestion() {
+        var q = QUESTIONS[current];
+        $("quiz-current").textContent = String(current + 1);
+        $("btn-back").disabled = current === 0;
+        var done = answers.filter(function (a) { return a >= 0; }).length;
+        $("progress-bar").style.width = (done / QUESTIONS.length * 100) + "%";
+        $("progress").setAttribute("aria-valuenow", String(done));
+
+        var body = $("quiz-body");
+        body.classList.remove("fade-in");
+        void body.offsetWidth;
+        body.classList.add("fade-in");
+
+        $("question-text").textContent = q.q;
+        var box = $("options");
+        box.innerHTML = "";
+        q.opts.forEach(function (opt, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option" + (answers[current] === i ? " selected" : "");
+          btn.innerHTML = '<span class="mark" aria-hidden="true">' + MARKS[i] + "</span><span></span>";
+          btn.lastChild.textContent = opt.t;
+          btn.addEventListener("click", function () { choose(i, btn); });
+          box.appendChild(btn);
+        });
+      }
+
+      var advancing = false;
+      function choose(i, btn) {
+        if (advancing) return;
+        answers[current] = i;
+        var siblings = $("options").children;
+        for (var k = 0; k < siblings.length; k++) siblings[k].classList.remove("selected");
+        btn.classList.add("selected");
+        var done = answers.filter(function (a) { return a >= 0; }).length;
+        $("progress-bar").style.width = (done / QUESTIONS.length * 100) + "%";
+        advancing = true;
+        setTimeout(function () {
+          advancing = false;
+          if (current < QUESTIONS.length - 1) {
+            current += 1;
+            renderQuestion();
+          } else {
+            finish();
+          }
+        }, 260);
+      }
+
+      function finish() {
+        var scores = computeScores(answers);
+        var ranked = matchFigures(scores);
+        lastResult = { scores: scores, top: ranked[0], second: ranked[1] };
+        renderResult();
+        show("view-result");
+      }
+
+      /* ---------- 雷达图 ---------- */
+      function radarSVG(scores, figure) {
+        var size = 380, cx = size / 2, cy = size / 2, R = 128;
+        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var gridColor = dark ? "#4b4333" : "#ddd0b4";
+        var labelColor = dark ? "#ede4d1" : "#2e2a22";
+        var red = dark ? "#c8503c" : "#a83a2c";
+        var gold = dark ? "#c9a55f" : "#a9853f";
+
+        function point(i, v) {
+          var angle = -Math.PI / 2 + i * Math.PI / 3;
+          return [cx + R * v * Math.cos(angle), cy + R * v * Math.sin(angle)];
+        }
+        function poly(values) {
+          return values.map(function (v, i) {
+            var p = point(i, v);
+            return p[0].toFixed(1) + "," + p[1].toFixed(1);
+          }).join(" ");
+        }
+
+        var parts = [];
+        parts.push('<svg viewBox="0 0 ' + size + " " + size + '" role="img" aria-label="六维雷达图">');
+        [0.25, 0.5, 0.75, 1].forEach(function (r) {
+          parts.push('<polygon points="' + poly([r, r, r, r, r, r]) + '" fill="none" stroke="' + gridColor + '" stroke-width="1"/>');
+        });
+        DIMS.forEach(function (d, i) {
+          var p = point(i, 1);
+          parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="' + gridColor + '" stroke-width="1"/>');
+          var lp = point(i, 1.22);
+          parts.push('<text x="' + lp[0].toFixed(1) + '" y="' + lp[1].toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="700" fill="' + labelColor + '" font-family="Noto Serif SC, Songti SC, serif">' + d.name + "</text>");
+        });
+        var figVals = DIMS.map(function (d) { return figure.profile[d.key] / 10; });
+        var myVals = DIMS.map(function (d) { return Math.max(0.04, scores[d.key]); });
+        parts.push('<polygon points="' + poly(figVals) + '" fill="' + gold + '" fill-opacity="0.16" stroke="' + gold + '" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round"/>');
+        parts.push('<polygon points="' + poly(myVals) + '" fill="' + red + '" fill-opacity="0.22" stroke="' + red + '" stroke-width="2.2" stroke-linejoin="round"/>');
+        myVals.forEach(function (v, i) {
+          var p = point(i, v);
+          parts.push('<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.6" fill="' + red + '"/>');
+        });
+        parts.push("</svg>");
+        return parts.join("");
+      }
+
+      /* ---------- 结果渲染 ---------- */
+      function fillList(id, items) {
+        var ul = $(id);
+        ul.innerHTML = "";
+        items.forEach(function (t) {
+          var li = document.createElement("li");
+          li.textContent = t;
+          ul.appendChild(li);
+        });
+      }
+
+      function renderResult() {
+        var f = lastResult.top.figure;
+        var scores = lastResult.scores;
+        var pct = matchPct(lastResult.top.sim);
+
+        $("result-name").textContent = f.name;
+        $("result-era").textContent = f.era;
+        $("result-verdict").textContent = f.verdict;
+        $("result-match").textContent = "原型契合度 " + pct + "%";
+        $("result-second").innerHTML = "你身上也有几分 <b></b> 的影子";
+        $("result-second").querySelector("b").textContent = "「" + lastResult.second.figure.name + "」";
+
+        var why = $("why-list");
+        why.innerHTML = "";
+        f.why.forEach(function (t, i) {
+          var li = document.createElement("li");
+          var num = document.createElement("span");
+          num.className = "num"; num.textContent = CN_NUM[i]; num.setAttribute("aria-hidden", "true");
+          var span = document.createElement("span");
+          span.textContent = t;
+          li.appendChild(num); li.appendChild(span);
+          why.appendChild(li);
+        });
+
+        var sortedDims = DIMS.slice().sort(function (a, b) { return scores[b.key] - scores[a.key]; });
+        $("personal-line").innerHTML =
+          "从你的作答看，<b>" + sortedDims[0].name + "</b>与<b>" + sortedDims[1].name +
+          "</b>是你最突出的两项，与" + f.name + "的原型轮廓最为接近。";
+
+        $("radar").innerHTML = radarSVG(scores, f);
+        $("radar-figure-name").textContent = f.name;
+
+        var bars = $("dim-bars");
+        bars.innerHTML = "";
+        sortedDims.forEach(function (d) {
+          var val = Math.round(scores[d.key] * 100);
+          var row = document.createElement("div");
+          row.className = "dim-row";
+          row.innerHTML =
+            '<span class="dim-name">' + d.name + "</span>" +
+            '<span class="dim-track"><span class="dim-fill" style="display:block;width:0%"></span></span>' +
+            '<span class="dim-val">' + val + "</span>" +
+            '<span class="dim-desc">' + d.desc + "</span>";
+          bars.appendChild(row);
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              row.querySelector(".dim-fill").style.width = val + "%";
+            });
+          });
+        });
+
+        fillList("strength-list", f.strengths);
+        fillList("blind-list", f.blindspots);
+
+        var careers = $("career-list");
+        careers.innerHTML = "";
+        f.careers.forEach(function (c) {
+          var s = document.createElement("span");
+          s.textContent = c;
+          careers.appendChild(s);
+        });
+
+        $("quote-text").textContent = "「" + f.quote + "」";
+        $("quote-from").textContent = "—— " + f.quoteFrom;
+        $("work-line").innerHTML = "代表作 · <b></b>";
+        $("work-line").querySelector("b").textContent = f.work;
+        $("quote-seal").textContent = f.name;
+
+        $("copy-feedback").textContent = "";
+        drawShareCard();
+      }
+
+      /* ---------- 分享卡（Canvas 绘制，可下载 PNG） ---------- */
+      function wrapText(ctx, text, maxWidth) {
+        var lines = [], line = "";
+        for (var i = 0; i < text.length; i++) {
+          var test = line + text[i];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = text[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function drawShareCard() {
+        var canvas = $("share-canvas");
+        var ctx = canvas.getContext("2d");
+        var W = canvas.width, H = canvas.height;
+        var f = lastResult.top.figure;
+        var scores = lastResult.scores;
+        var pct = matchPct(lastResult.top.sim);
+        var serif = '"Noto Serif SC","Songti SC","STSong",serif';
+        var calli = '"Ma Shan Zheng","Noto Serif SC",serif';
+
+        function paint() {
+          // 宣纸底
+          ctx.fillStyle = "#faf5e9";
+          ctx.fillRect(0, 0, W, H);
+          var grad = ctx.createRadialGradient(W / 2, H / 2, H * 0.2, W / 2, H / 2, H * 0.75);
+          grad.addColorStop(0, "rgba(255,255,255,0)");
+          grad.addColorStop(1, "rgba(168,133,63,0.14)");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, H);
+
+          // 双线边框
+          ctx.strokeStyle = "#c9b78d"; ctx.lineWidth = 3;
+          ctx.strokeRect(42, 42, W - 84, H - 84);
+          ctx.strokeStyle = "#ddd0b4"; ctx.lineWidth = 1.5;
+          ctx.strokeRect(58, 58, W - 116, H - 116);
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#6f6450";
+          ctx.font = "34px " + serif;
+          ctx.fillText("历 史 人 物 原 型 测 试", W / 2, 140);
+
+          ctx.fillStyle = "#2e2a22";
+          ctx.font = "46px " + serif;
+          ctx.fillText("我 的 原 型 是", W / 2, 224);
+
+          // 人物名（书法体）
+          ctx.font = "215px " + calli;
+          ctx.fillText(f.name, W / 2, 452);
+
+          ctx.fillStyle = "#6f6450";
+          ctx.font = "36px " + serif;
+          ctx.fillText(f.era, W / 2, 520);
+
+          // 朱砂印章
+          ctx.save();
+          ctx.translate(W / 2 + 295, 378);
+          ctx.rotate(-0.06);
+          ctx.fillStyle = "#a83a2c";
+          var sealSize = 92;
+          ctx.fillRect(-sealSize / 2, -sealSize / 2, sealSize, sealSize);
+          ctx.strokeStyle = "rgba(248,239,224,0.7)"; ctx.lineWidth = 2;
+          ctx.strokeRect(-sealSize / 2 + 6, -sealSize / 2 + 6, sealSize - 12, sealSize - 12);
+          ctx.fillStyle = "#f8efe0";
+          ctx.font = "700 34px " + serif;
+          var sealChars = f.name.length >= 3 ? [f.name.slice(0, 2), f.name.slice(2)] : [f.name];
+          if (sealChars.length === 1) {
+            ctx.fillText(sealChars[0], 0, 13);
+          } else {
+            ctx.fillText(sealChars[0], 0, -6);
+            ctx.fillText(sealChars[1], 0, 34);
+          }
+          ctx.restore();
+
+          // 判词
+          ctx.fillStyle = "#2e2a22";
+          ctx.font = "700 50px " + serif;
+          var verdictLines = wrapText(ctx, "「" + f.verdict + "」", W - 260);
+          var y = 612;
+          verdictLines.forEach(function (line) { ctx.fillText(line, W / 2, y); y += 64; });
+          y -= 64; // y 回到判词最后一行
+
+          // 契合度
+          ctx.fillStyle = "#a83a2c";
+          ctx.font = "700 40px " + serif;
+          y += 60;
+          ctx.fillText("原型契合度 " + pct + "%", W / 2, y);
+
+          // 分隔线
+          ctx.strokeStyle = "#ddd0b4"; ctx.lineWidth = 2;
+          y += 46;
+          ctx.beginPath(); ctx.moveTo(160, y); ctx.lineTo(W - 160, y); ctx.stroke();
+          y += 52;
+
+          // 前三维度条
+          var topDims = DIMS.slice().sort(function (a, b) { return scores[b.key] - scores[a.key]; }).slice(0, 3);
+          var barX = 300, barW = 520;
+          topDims.forEach(function (d) {
+            var val = Math.round(scores[d.key] * 100);
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#2e2a22";
+            ctx.font = "700 40px " + serif;
+            ctx.fillText(d.name, barX - 28, y + 14);
+            ctx.fillStyle = "#e9dfc9";
+            ctx.fillRect(barX, y - 18, barW, 26);
+            var bg = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+            bg.addColorStop(0, "#a9853f"); bg.addColorStop(1, "#a83a2c");
+            ctx.fillStyle = bg;
+            ctx.fillRect(barX, y - 18, barW * Math.max(0.03, scores[d.key]), 26);
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#6f6450";
+            ctx.font = "36px " + serif;
+            ctx.fillText(String(val), barX + barW + 24, y + 13);
+            y += 66;
+          });
+          y -= 66; // y 回到最后一根维度条
+
+          // 语录
+          y += 88;
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#2e2a22";
+          ctx.font = "700 43px " + serif;
+          var quoteLines = wrapText(ctx, "「" + f.quote + "」", W - 280);
+          quoteLines.forEach(function (line) {
+            ctx.fillText(line, W / 2, y); y += 56;
+          });
+          y -= 56;
+          ctx.fillStyle = "#6f6450";
+          ctx.font = "32px " + serif;
+          y += 50;
+          ctx.fillText("—— " + f.quoteFrom, W / 2, y);
+          ctx.font = "30px " + serif;
+          ctx.fillStyle = "#9a8c6d";
+          y += 46;
+          ctx.fillText("代表作 · " + f.work, W / 2, y);
+
+          // 页脚
+          ctx.font = "30px " + serif;
+          ctx.fillText("你的历史人物原型是谁？", W / 2, H - 168);
+          ctx.font = "26px " + serif;
+          ctx.fillStyle = "#9a8c6d";
+          ctx.fillText("性格原型自测 · 仅供参考 · 18 岁以上使用", W / 2, H - 118);
+        }
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(paint);
+        } else {
+          paint();
+        }
+      }
+
+      /* ---------- 按钮 ---------- */
+      $("btn-start").addEventListener("click", function () {
+        answers = new Array(QUESTIONS.length).fill(-1);
+        current = 0;
+        show("view-quiz");
+        renderQuestion();
+      });
+      $("btn-back").addEventListener("click", function () {
+        if (current > 0 && !advancing) {
+          current -= 1;
+          renderQuestion();
+        }
+      });
+      $("btn-restart").addEventListener("click", function () {
+        answers = new Array(QUESTIONS.length).fill(-1);
+        current = 0;
+        show("view-cover");
+      });
+      $("btn-download").addEventListener("click", function () {
+        var canvas = $("share-canvas");
+        var a = document.createElement("a");
+        a.download = "历史人物原型-" + lastResult.top.figure.name + ".png";
+        a.href = canvas.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+      $("btn-copy").addEventListener("click", function () {
+        var f = lastResult.top.figure;
+        var text = "我测出来是「" + f.name + "」型——" + f.verdict +
+          "。原型契合度 " + matchPct(lastResult.top.sim) + "%。" +
+          "你的历史人物原型是谁？";
+        function done() { $("copy-feedback").textContent = "已复制，去评论区晒出你的原型吧"; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+        } else {
+          fallbackCopy(text); done();
+        }
+      });
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) { /* 忽略 */ }
+        ta.remove();
+      }
+    </script>
+  </body>
+</html>
